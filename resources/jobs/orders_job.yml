@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    Orders_JOB:
+      name: Orders_JOB
+      tasks:
+        - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../src/orders_bronze.ipynb
+            source: WORKSPACE
+        - task_key: silver_cleaning
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ../../src/orders_silver.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
