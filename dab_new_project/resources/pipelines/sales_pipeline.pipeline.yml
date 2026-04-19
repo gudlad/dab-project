@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    pipeline_sales_pipeline:
+      name: sales_pipeline
+      libraries:
+        - glob:
+            include: ../../src/sales_pipeline/transformations/**
+      schema: default
+      photon: true
+      catalog: databricks_workspace_apri_12
+      serverless: true
+      root_path: ../../src/sales_pipeline
